@@ -1,0 +1,1 @@
+console.log("Main.js carregado com sucesso. Sistema pronto.");
