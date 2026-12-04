@@ -15,6 +15,7 @@
                 <li><a href="#mercearia">Mercearia</a></li>
                 <li><a href="#gomas">Gomas & Monsters</a></li>
                 <li><a href="#acai" class="btn-destaque">Monta o teu Açaí</a></li>
+                <li><a href="#carrinho" id="menu-carrinho" style="color: #ffcc00;">🛒 <span id="contador-carrinho">0</span> itens | <span id="total-carrinho">0.00</span>€</a></li>
             </ul>
         </nav>
     </header>
@@ -25,7 +26,97 @@
             <h2>Bem-vindo à Loja dos 300</h2>
             <p>A tua mercearia de bairro. Agora com serviço de Açaí ao domicílio.</p>
         </section>
+        <section id="mercearia" class="seccao-loja">
+            <h2>Mercearia Tradicional</h2>
+            <div class="grid-produtos">
+                <!-- Estes produtos estão "hardcoded" hoje, mas no Dia 8 virão da Base de Dados -->
+                <div class="cartao-produto">
+                    <img src="https://via.placeholder.com/200" alt="Arroz Agulha">
+                    <h3>Arroz Agulha 1kg</h3>
+                    <p class="preco">1.20€</p>
+                    <button class="btn-adicionar" data-nome="Arroz Agulha 1kg" data-preco="1.20">Adicionar</button>
+                </div>
+                <div class="cartao-produto">
+                    <img src="https://via.placeholder.com/200" alt="Azeite Virgem">
+                    <h3>Azeite Virgem Extra</h3>
+                    <p class="preco">4.50€</p>
+                    <button class="btn-adicionar" data-nome="Azeite Virgem Extra" data-preco="4.50">Adicionar</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Secção 2: Gomas e Monsters -->
+        <section id="gomas" class="seccao-loja">
+            <h2>Gomas & Monsters</h2>
+            <div class="grid-produtos">
+                <div class="cartao-produto">
+                    <img src="https://via.placeholder.com/200" alt="Monster Mango Loco">
+                    <h3>Monster Mango Loco</h3>
+                    <p class="preco">1.80€</p>
+                    <button class="btn-adicionar" data-nome="Monster Mango Loco" data-preco="1.80">Adicionar</button>
+                </div>
+                <div class="cartao-produto">
+                    <img src="https://via.placeholder.com/200" alt="Gomas Ursinho">
+                    <h3>Gomas Ursinho (100g)</h3>
+                    <p class="preco">1.00€</p>
+                    <button class="btn-adicionar" data-nome="Gomas Ursinho (100g)" data-preco="1.00">Adicionar</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Secção 3: Construtor de Açaí -->
+        <section id="acai" class="seccao-acai">
+            <h2>Monta o teu Açaí</h2>
+            <div class="container-acai">
+                <div class="opcoes-acai">
+                    <h3>1. Escolhe o Tamanho</h3>
+                    <select id="tamanho-acai">
+                        <option value="pequeno">Pequeno (300ml) - 3.50€</option>
+                        <option value="medio">Médio (500ml) - 5.00€</option>
+                        <option value="grande">Grande (700ml) - 6.50€</option>
+                    </select>
+
+                    <h3>2. Escolhe até 3 Toppings (0.50€ cada)</h3>
+                    <div class="lista-toppings">
+                        <label><input type="checkbox" class="topping" value="morango"> Morango</label>
+                        <label><input type="checkbox" class="topping" value="banana"> Banana</label>
+                        <label><input type="checkbox" class="topping" value="leite-condensado"> Leite Condensado</label>
+                        <label><input type="checkbox" class="topping" value="granola"> Granola</label>
+                    </div>
+                </div>
+
+                <div class="resumo-pedido">
+                    <h3>Resumo do Pedido</h3>
+                    <p>Total: <span id="preco-total">3.50€</span></p>
+                    <button class="btn-destaque" id="btn-pedir-acai">Adicionar ao Carrinho</button>
+                </div>
+            </div>
+        </section>
     </main>
+<!-- Rodapé Completo -->
+    <footer id="contactos">
+        <div class="footer-container">
+            <!-- Informações da Loja -->
+            <div class="footer-info">
+                <h3>Loja dos 300</h3>
+                <p><a href="https://www.google.com/maps/place/Loja+dos+300/@41.0975058,-8.6198709,21z/data=!4m6!3m5!1s0xd247b0044301f21:0x6c26a6862622d97f!8m2!3d41.0974937!4d-8.6195979!16s%2Fg%2F11p2tzxmrb?entry=ttu&g_ep=EgoyMDI2MTEzMC4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer">R. Boa Nova 9, 4405-535 Valadares</a></p>
+                <p>Aberto todos os dias: 09h00 - 20h00</p>
+            </div>
+            
+            <!-- Links Úteis e Suporte -->
+            <div class="footer-links">
+                <h3>Suporte Técnico</h3>
+                <ul>
+                    <!-- O link abaixo pode apontar para a tab "Issues" do teu repositório GitHub -->
+                    <li><a href="https://github.com/teu-user/loja-dos-300/issues" target="_blank" rel="noopener noreferrer">Reportar um Bug no Site</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2026 Loja dos 300. Desenvolvido por Rodrigo Nunes.</p>
+        </div>
+    </footer>
 
     <script src="js/main.js"></script>
 </body>
