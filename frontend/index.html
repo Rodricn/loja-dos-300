@@ -31,39 +31,18 @@
         <!-- Secção 1: Mercearia Geral -->
         <section id="mercearia" class="seccao-loja">
             <h2>Mercearia Tradicional</h2>
-            <div class="grid-produtos">
-                <!-- Produtos Hardcoded (Serão substituídos pela Base de Dados no Dia 5) -->
-                <div class="cartao-produto">
-                    <img src="https://via.placeholder.com/200" alt="Arroz Agulha">
-                    <h3>Arroz Agulha 1kg</h3>
-                    <p class="preco">1.20€</p>
-                    <button class="btn-adicionar" data-nome="Arroz Agulha 1kg" data-preco="1.20">Adicionar</button>
-                </div>
-                <div class="cartao-produto">
-                    <img src="https://via.placeholder.com/200" alt="Azeite Virgem">
-                    <h3>Azeite Virgem Extra</h3>
-                    <p class="preco">4.50€</p>
-                    <button class="btn-adicionar" data-nome="Azeite Virgem Extra" data-preco="4.50">Adicionar</button>
-                </div>
+            <!-- Demos um id="grelha-mercearia" a esta gaveta -->
+            <div id="grelha-mercearia" class="grid-produtos">
+                <!-- O JavaScript vai injetar os cartões aqui dentro -->
             </div>
         </section>
 
         <!-- Secção 2: Gomas e Monsters -->
         <section id="gomas" class="seccao-loja">
             <h2>Gomas & Monsters</h2>
-            <div class="grid-produtos">
-                <div class="cartao-produto">
-                    <img src="https://via.placeholder.com/200" alt="Monster Mango Loco">
-                    <h3>Monster Mango Loco</h3>
-                    <p class="preco">1.80€</p>
-                    <button class="btn-adicionar" data-nome="Monster Mango Loco" data-preco="1.80">Adicionar</button>
-                </div>
-                <div class="cartao-produto">
-                    <img src="https://via.placeholder.com/200" alt="Gomas Ursinho">
-                    <h3>Gomas Ursinho (100g)</h3>
-                    <p class="preco">1.00€</p>
-                    <button class="btn-adicionar" data-nome="Gomas Ursinho" data-preco="1.00">Adicionar</button>
-                </div>
+            <!-- Demos um id="grelha-gomas" a esta gaveta -->
+            <div id="grelha-gomas" class="grid-produtos">
+                <!-- O JavaScript vai injetar os cartões aqui dentro -->
             </div>
         </section>
 
@@ -75,17 +54,44 @@
                 <!-- Escolhas do Utilizador -->
                 <div class="opcoes-acai">
                     <h3>1. Escolhe o Tamanho</h3>
-                    <select id="tamanho-acai">
-                        <!-- data-limite define as doses máximas de sólidos permitidas -->
-                        <option value="tamanho-3" data-limite="2">Copo 3.00€ (Até 2 Toppings)</option>
-                        <option value="tamanho-4" data-limite="3">Copo 4.00€ (Até 3 Toppings)</option>
-                        <option value="tamanho-6" data-limite="4">Copo 6.00€ (Até 4 Toppings)</option>
-                        <option value="tamanho-7" data-limite="5">Copo 7.00€ (Até 5 Toppings)</option>
-                    </select>
+                    <!-- Transformámos a dropdown numa grelha de cartões -->
+                    <div class="grid-tamanhos">
+                        <label class="cartao-tamanho">
+                            <input type="radio" name="tamanho" value="tamanho-3" data-limite="2" checked>
+                            <div class="conteudo-tamanho">
+                                <span class="tamanho-preco">3.00€</span>
+                                <span class="tamanho-desc">Até 2 Toppings</span>
+                            </div>
+                        </label>
+
+                        <label class="cartao-tamanho">
+                            <input type="radio" name="tamanho" value="tamanho-4" data-limite="3">
+                            <div class="conteudo-tamanho">
+                                <span class="tamanho-preco">4.00€</span>
+                                <span class="tamanho-desc">Até 3 Toppings</span>
+                            </div>
+                        </label>
+
+                        <label class="cartao-tamanho">
+                            <input type="radio" name="tamanho" value="tamanho-6" data-limite="4">
+                            <div class="conteudo-tamanho">
+                                <span class="tamanho-preco">6.00€</span>
+                                <span class="tamanho-desc">Até 4 Toppings</span>
+                            </div>
+                        </label>
+
+                        <label class="cartao-tamanho">
+                            <input type="radio" name="tamanho" value="tamanho-7" data-limite="5">
+                            <div class="conteudo-tamanho">
+                                <span class="tamanho-preco">7.00€</span>
+                                <span class="tamanho-desc">Até 5 Toppings</span>
+                            </div>
+                        </label>
+                    </div>
 
                     <h3>2. Toppings Sólidos (<span id="mostrador-restantes">2</span> doses livres)</h3>
                     <div class="lista-toppings-contador">
-                        <!-- Topping 1 -->
+                        <!-- Mantém-se igual -->
                         <div class="linha-contador">
                             <span>Morango</span>
                             <div class="controles">
@@ -94,7 +100,6 @@
                                 <button type="button" class="btn-mais">+</button>
                             </div>
                         </div>
-                        <!-- Topping 2 -->
                         <div class="linha-contador">
                             <span>Banana</span>
                             <div class="controles">
@@ -103,7 +108,6 @@
                                 <button type="button" class="btn-mais">+</button>
                             </div>
                         </div>
-                        <!-- Topping 3 -->
                         <div class="linha-contador">
                             <span>Granola</span>
                             <div class="controles">
@@ -116,8 +120,17 @@
 
                     <h3>3. Líquidos (Ilimitados)</h3>
                     <div class="lista-toppings">
-                        <label><input type="checkbox" class="topping-liquido" value="leite-condensado"> Leite Condensado</label>
-                        <label><input type="checkbox" class="topping-liquido" value="mel"> Mel</label>
+                        <!-- Nova estrutura de checkboxes customizadas -->
+                        <label class="checkbox-customizada">
+                            <input type="checkbox" class="topping-liquido" value="leite-condensado">
+                            <span class="caixa-selecao"></span>
+                            Leite Condensado
+                        </label>
+                        <label class="checkbox-customizada">
+                            <input type="checkbox" class="topping-liquido" value="mel">
+                            <span class="caixa-selecao"></span>
+                            Mel
+                        </label>
                     </div>
                 </div>
 

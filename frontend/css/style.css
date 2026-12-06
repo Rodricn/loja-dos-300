@@ -225,7 +225,7 @@ h2 {
     border-radius: 50%;
     top: 100%;
     left: 100%;
-    transition: all 0.7s;
+    transition: all 1.2s;
 }
 
 .btn-destaque:hover {
@@ -380,4 +380,122 @@ footer {
     padding-top: 1.5rem;
     font-size: 0.9rem;
     color: #777;
+}
+/* =========================================
+   Estilos Premium: Tamanhos e Checkboxes
+   ========================================= */
+
+/* 1. Cartões de Seleção de Tamanho (Escondendo os Radio Buttons) */
+.grid-tamanhos {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.cartao-tamanho {
+    cursor: pointer;
+}
+
+/* Esconder o rádio original do navegador */
+.cartao-tamanho input[type="radio"] {
+    display: none; 
+}
+
+.conteudo-tamanho {
+    background: #f4f4f9;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    padding: 1rem;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.tamanho-preco {
+    display: block;
+    font-size: 1.25rem;
+    font-weight: bold;
+    color: #333;
+}
+
+.tamanho-desc {
+    font-size: 0.85rem;
+    color: #777;
+}
+
+/* O estado "Ativo/Selecionado" do cartão */
+.cartao-tamanho input[type="radio"]:checked + .conteudo-tamanho {
+    background: #6a1b9a;
+    border-color: #6a1b9a;
+}
+
+.cartao-tamanho input[type="radio"]:checked + .conteudo-tamanho .tamanho-preco,
+.cartao-tamanho input[type="radio"]:checked + .conteudo-tamanho .tamanho-desc {
+    color: white;
+}
+
+/* 2. Checkboxes Customizadas (Líquidos) */
+.checkbox-customizada {
+    display: flex;
+    align-items: center;
+    position: relative;
+    padding-left: 35px;
+    margin-bottom: 12px;
+    cursor: pointer;
+    font-size: 1rem;
+    user-select: none; /* Impede o utilizador de selecionar o texto sem querer */
+    top: 13px;
+    left: 5px;
+}
+
+/* Esconder a checkbox original */
+.checkbox-customizada input {
+    position: absolute;
+    opacity: 0;
+    cursor: pointer;
+    height: 0;
+    width: 0;
+}
+
+/* Desenhar a nossa própria caixa */
+.caixa-selecao {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 22px;
+    width: 22px;
+    background-color: #eee;
+    border-radius: 4px;
+    transition: all 0.2s ease;
+}
+
+.checkbox-customizada:hover input ~ .caixa-selecao {
+    background-color: #ccc;
+}
+
+.checkbox-customizada input:checked ~ .caixa-selecao {
+    background-color: #6a1b9a;
+}
+
+/* Desenhar o símbolo de 'certo' (visto) invisível */
+.caixa-selecao:after {
+    content: "";
+    position: absolute;
+    display: none;
+}
+
+/* Mostrar o 'certo' quando está checked */
+.checkbox-customizada input:checked ~ .caixa-selecao:after {
+    display: block;
+}
+
+/* Desenhar as linhas do 'certo' com CSS puro */
+.checkbox-customizada .caixa-selecao:after {
+    left: 7px;
+    top: 3px;
+    width: 5px;
+    height: 10px;
+    border: solid white;
+    border-width: 0 3px 3px 0;
+    transform: rotate(45deg);
 }

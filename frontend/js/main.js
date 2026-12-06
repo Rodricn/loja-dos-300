@@ -1,16 +1,54 @@
 // =========================================
-//   LÓGICA DO CONSTRUTOR DE AÇAÍ
+//   1. CARREGAMENTO DA API (Node.js/SQLite)
 // =========================================
+async function carregarProdutos() {
+    try {
+        const resposta = await fetch('http://localhost:3000/api/produtos');
+        const produtos = await resposta.json();
+        
+        const grelhaMercearia = document.getElementById('grelha-mercearia');
+        const grelhaGomas = document.getElementById('grelha-gomas');
 
-// 1. Selecionar os elementos do DOM
-const selectTamanho = document.getElementById('tamanho-acai');
+        produtos.forEach(produto => {
+            const cartaoHTML = `
+                <div class="cartao-produto">
+                    <img src="${produto.imagem_url}" alt="${produto.nome}">
+                    <h3>${produto.nome}</h3>
+                    <p class="preco">${produto.preco.toFixed(2)}€</p>
+                    <button class="btn-adicionar" data-nome="${produto.nome}" data-preco="${produto.preco}">Adicionar</button>
+                </div>
+            `;
+
+            if (produto.categoria_nome === "Mercearia") {
+                grelhaMercearia.innerHTML += cartaoHTML;
+            } else if (produto.categoria_nome === "Gomas & Monsters") {
+                grelhaGomas.innerHTML += cartaoHTML;
+            }
+        });
+
+        // Só depois de desenhar os produtos é que ativamos os botões
+        reativarBotoesCarrinho();
+
+    } catch (erro) {
+        console.error("Erro ao ir buscar produtos à API:", erro);
+    }
+}
+
+// O gatilho: corre a função quando a página HTML acaba de abrir
+window.addEventListener('DOMContentLoaded', carregarProdutos);
+
+
+// =========================================
+//   2. LÓGICA DO CONSTRUTOR DE AÇAÍ
+// =========================================
+const radiosTamanho = document.querySelectorAll('input[name="tamanho"]');
 const elementoPrecoTotal = document.getElementById('preco-total');
 const mostradorRestantes = document.getElementById('mostrador-restantes');
 
 const botoesMais = document.querySelectorAll('.btn-mais');
 const botoesMenos = document.querySelectorAll('.btn-menos');
 const textQs = document.querySelectorAll('.qtd-topping');
-const checkboxesLiquidos = document.querySelectorAll('.topping-liquido'); // Para os resetar no fim
+const checkboxesLiquidos = document.querySelectorAll('.topping-liquido');
 
 const precosTamanho = {
     'tamanho-3': 3.00,
@@ -19,17 +57,19 @@ const precosTamanho = {
     'tamanho-7': 7.00
 };
 
-// 2. Atualizar o preço fixo do copo
+function getTamanhoSelecionado() {
+    return document.querySelector('input[name="tamanho"]:checked');
+}
+
 function atualizarPreco() {
-    const tamanhoEscolhido = selectTamanho.value;
-    const total = precosTamanho[tamanhoEscolhido];
+    const selecionado = getTamanhoSelecionado();
+    const total = precosTamanho[selecionado.value];
     elementoPrecoTotal.textContent = total.toFixed(2) + '€';
 }
 
-// 3. Controlar os contadores e o limite máximo
 function gerirLimites() {
-    const opcaoSelecionada = selectTamanho.options[selectTamanho.selectedIndex];
-    const limiteMaximo = parseInt(opcaoSelecionada.getAttribute('data-limite'));
+    const selecionado = getTamanhoSelecionado();
+    const limiteMaximo = parseInt(selecionado.getAttribute('data-limite'));
 
     let totalDosesPedidas = 0;
     textQs.forEach(function(span) {
@@ -38,19 +78,18 @@ function gerirLimites() {
 
     mostradorRestantes.textContent = limiteMaximo - totalDosesPedidas;
 
-    // Bloquear/Desbloquear "+"
+    // Controla os bloqueios dos botões
     botoesMais.forEach(function(botao) {
         botao.disabled = (totalDosesPedidas >= limiteMaximo);
     });
 
-    // Bloquear/Desbloquear "-"
     botoesMenos.forEach(function(botao) {
         const quantidadeDesteTopping = parseInt(botao.nextElementSibling.textContent);
         botao.disabled = (quantidadeDesteTopping === 0);
     });
 }
 
-// 4. Eventos dos botões "+" e "-"
+// Ativa os cliques no botão de MAIS
 botoesMais.forEach(function(botao) {
     botao.addEventListener('click', function() {
         const spanQtd = this.previousElementSibling;
@@ -59,6 +98,7 @@ botoesMais.forEach(function(botao) {
     });
 });
 
+// Ativa os cliques no botão de MENOS
 botoesMenos.forEach(function(botao) {
     botao.addEventListener('click', function() {
         const spanQtd = this.nextElementSibling;
@@ -67,35 +107,28 @@ botoesMenos.forEach(function(botao) {
     });
 });
 
-// 5. Evento de mudança do tamanho do copo (Limpa as escolhas para evitar erros)
-selectTamanho.addEventListener('change', function() {
-    textQs.forEach(function(span) {
-        span.textContent = '0';
+// Limpa tudo se o utilizador trocar o tamanho do copo a meio
+radiosTamanho.forEach(function(radio) {
+    radio.addEventListener('change', function() {
+        textQs.forEach(function(span) { span.textContent = '0'; });
+        checkboxesLiquidos.forEach(function(checkbox) { checkbox.checked = false; });
+        atualizarPreco();
+        gerirLimites();
     });
-    checkboxesLiquidos.forEach(function(checkbox) {
-        checkbox.checked = false;
-    });
-    atualizarPreco();
-    gerirLimites();
 });
 
-// Inicializar estado do Açaí ao carregar a página
+// Corre as verificações pela primeira vez ao abrir o site
 atualizarPreco();
 gerirLimites();
 
 
 // =========================================
-//   LÓGICA DO CARRINHO DE COMPRAS
+//   3. LÓGICA DO CARRINHO DE COMPRAS
 // =========================================
-
-// 1. O Estado (State)
 let carrinho = [];
-
-// 2. Selecionar elementos do cabeçalho
 const spanContador = document.getElementById('contador-carrinho');
 const spanTotal = document.getElementById('total-carrinho');
 
-// 3. Atualizar a Interface do Carrinho
 function atualizarCarrinhoUI() {
     spanContador.textContent = carrinho.length;
     const valorTotal = carrinho.reduce(function(soma, item) {
@@ -104,22 +137,24 @@ function atualizarCarrinhoUI() {
     spanTotal.textContent = valorTotal.toFixed(2);
 }
 
-// 4. Adicionar produtos da Mercearia e Gomas
-const botoesAdicionar = document.querySelectorAll('.btn-adicionar');
+// Esta função é chamada lá no topo pela API, mal os produtos chegam
+function reativarBotoesCarrinho() {
+    const botoesAdicionar = document.querySelectorAll('.btn-adicionar');
 
-botoesAdicionar.forEach(function(botao) {
-    botao.addEventListener('click', function() {
-        const nomeProduto = this.getAttribute('data-nome');
-        const precoProduto = parseFloat(this.getAttribute('data-preco'));
-        
-        carrinho.push({ nome: nomeProduto, preco: precoProduto });
-        atualizarCarrinhoUI();
+    botoesAdicionar.forEach(function(botao) {
+        botao.addEventListener('click', function() {
+            const nomeProduto = this.getAttribute('data-nome');
+            const precoProduto = parseFloat(this.getAttribute('data-preco'));
+            
+            carrinho.push({ nome: nomeProduto, preco: precoProduto });
+            atualizarCarrinhoUI();
+        });
     });
-});
+}
 
-// 5. Adicionar Açaí ao Carrinho
 const btnPedirAcai = document.getElementById('btn-pedir-acai');
 
+// Adiciona o Açaí configurado ao carrinho
 btnPedirAcai.addEventListener('click', function() {
     const textoPrecoAcai = document.getElementById('preco-total').textContent;
     const precoFinalAcai = parseFloat(textoPrecoAcai.replace('€', ''));
@@ -127,14 +162,11 @@ btnPedirAcai.addEventListener('click', function() {
     carrinho.push({ nome: "Açaí Personalizado", preco: precoFinalAcai });
     atualizarCarrinhoUI();
 
-    // Resetar o construtor visualmente após adicionar ao carrinho
-    selectTamanho.value = 'tamanho-3';
-    textQs.forEach(function(span) {
-        span.textContent = '0';
-    });
-    checkboxesLiquidos.forEach(function(checkbox) {
-        checkbox.checked = false;
-    });
+    // Limpa a interface do Açaí para a próxima encomenda
+    document.querySelector('input[value="tamanho-3"]').checked = true;
+    textQs.forEach(function(span) { span.textContent = '0'; });
+    checkboxesLiquidos.forEach(function(checkbox) { checkbox.checked = false; });
+    
     atualizarPreco();
     gerirLimites();
 });
