@@ -1,4 +1,6 @@
-/* Reset Básico */
+/* =========================================
+   Reset Básico
+   ========================================= */
 * {
     margin: 0;
     padding: 0;
@@ -8,279 +10,20 @@
 body {
     font-family: Arial, sans-serif;
     color: #333;
-    /* Um gradiente base suave caso a animação demore a carregar */
+    /* Fundo de fallback caso a animação falhe */
     background: linear-gradient(135deg, #ffe8f3, #d9f3ff);
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
 }
 
-/* Navegação */
-.navbar {
-    background-color: #1a1a1a;
-    color: white;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 1rem 2rem;
-}
-
-.nav-links {
-    list-style: none;
-    display: flex;
-    gap: 1.5rem;
-    align-items: center;
-}
-
-.nav-links a {
-    color: white;
-    text-decoration: none;
-    font-weight: bold;
-}
-
-.nav-links a:hover {
-    color: #ffcc00;
-}
-
-.btn-destaque {
-    --color: #6a1b9a; /* Atualizado para a cor roxa do Açaí */
-    font-family: inherit;
-    display: inline-block;
-    width: 100%; /* Ajustado para caber bem no resumo do pedido */
-    height: 2.6em;
-    line-height: 2.5em;
-    position: relative;
-    cursor: pointer;
-    overflow: hidden;
-    border: 2px solid var(--color);
-    transition: color 0.5s;
-    z-index: 1;
-    font-size: 17px;
-    border-radius: 6px;
-    font-weight: bold;
-    color: var(--color);
-    background: transparent;
-    text-align: center;
-}
-
-.btn-destaque::before {
-    content: "";
-    position: absolute;
-    z-index: -1;
-    background: var(--color);
-    height: 150px;
-    width: 200px;
-    border-radius: 50%;
-    top: 100%;
-    left: 100%;
-    transition: all 0.7s;
-}
-
-.btn-destaque:hover {
-    color: #fff;
-}
-
-.btn-destaque:hover::before {
-    top: -30px;
-    left: -30px;
-}
-
-.btn-destaque:active::before {
-    background: #4a148c; /* Um roxo mais escuro quando clicas */
-    transition: background 0s;
-}
-
-/* Secção Hero temporária */
-#hero {
-    text-align: center;
-    padding: 4rem 2rem;
-}
-/* Espaçamento das secções */
-.seccao-loja, .seccao-acai {
-    padding: 4rem 2rem;
-    max-width: 1200px;
-    margin: 0 auto; /* Centra o conteúdo no ecrã */
-}
-
-h2 {
-    text-align: center;
-    margin-bottom: 2rem;
-    color: #1a1a1a;
-}
-
-/* O TRUQUE DE MESTRE PARA A ENTREVISTA: CSS Grid Responsivo */
-.grid-produtos {
-    display: grid;
-    /* Isto cria colunas que se adaptam sozinhas. Num telemóvel fica 1 coluna, no PC ficam várias! */
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 2rem;
-}
-
-/* Cartões de Produto */
-.cartao-produto {
-    background: white;
-    padding: 1.5rem;
-    border-radius: 8px;
-    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-    text-align: center;
-    transition: transform 0.2s; /* Animação suave */
-}
-
-.cartao-produto:hover {
-    transform: translateY(-5px); /* Levanta o cartão quando passas o rato */
-}
-
-.cartao-produto img {
-    max-width: 100%;
-    border-radius: 4px;
-    margin-bottom: 1rem;
-}
-
-.preco {
-    font-size: 1.25rem;
-    font-weight: bold;
-    color: #27ae60;
-    margin: 1rem 0;
-}
-
-.btn-adicionar {
-    padding: 15px 25px;
-    border: unset;
-    border-radius: 15px;
-    color: #212121;
-    z-index: 1;
-    background: #e8e8e8;
-    position: relative;
-    font-weight: 1000;
-    font-size: 17px;
-    box-shadow: 4px 8px 19px -3px rgba(0,0,0,0.27);
-    transition: all 250ms;
-    overflow: hidden;
-    cursor: pointer;
-    width: 100%; /* Para ocupar a largura do cartão do produto */
-    margin-top: 10px;
-}
-
-.btn-adicionar::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    height: 100%;
-    width: 0;
-    border-radius: 15px;
-    background-color: #212121;
-    z-index: -1;
-    box-shadow: 4px 8px 19px -3px rgba(0,0,0,0.27);
-    transition: all 250ms;
-}
-
-.btn-adicionar:hover {
-    color: #e8e8e8;
-}
-
-.btn-adicionar:hover::before {
-    width: 100%;
-}
-
-/* Layout do Construtor de Açaí */
-.container-acai {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 2rem;
-    background: white;
-    padding: 2rem;
-    border-radius: 8px;
-    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-}
-
-.lista-toppings {
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-    margin-top: 1rem;
-}
-
-.resumo-pedido {
-    background: #f8f9fa;
-    padding: 1.5rem;
-    border-radius: 8px;
-    text-align: center;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-}
-
-#preco-total {
-    font-size: 2rem;
-    font-weight: bold;
-    color: #6a1b9a;
-    display: block;
-    margin: 1rem 0;
-}
 /* =========================================
-   Rodapé / Footer
+   Fundo Animado Pastel
    ========================================= */
-footer {
-    background-color: #1a1a1a;
-    color: #f4f4f9;
-    padding: 3rem 2rem 1rem 2rem;
-    margin-top: 4rem; /* Cria espaço entre os produtos e o fim da página */
-}
-
-.footer-container {
-    max-width: 1200px;
-    margin: 0 auto;
-    display: grid;
-    /* Reutilizamos o truque do CSS Grid para o rodapé ficar perfeito no telemóvel */
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 2rem;
-    border-bottom: 1px solid #333;
-    padding-bottom: 2rem;
-}
-
-.footer-info h3, .footer-links h3 {
-    color: #ffcc00; /* Um tom amarelo para destacar os títulos no fundo escuro */
-    margin-bottom: 1rem;
-}
-
-.footer-info p {
-    margin-bottom: 0.5rem;
-    color: #ccc;
-}
-
-.footer-links ul {
-    list-style: none;
-}
-
-.footer-links li {
-    margin-bottom: 0.5rem;
-}
-
-.footer-links a {
-    color: #ccc;
-    text-decoration: none;
-    transition: color 0.3s ease;
-}
-
-.footer-links a:hover {
-    color: white;
-}
-
-.footer-bottom {
-    text-align: center;
-    padding-top: 1.5rem;
-    font-size: 0.9rem;
-    color: #777;
-}
-
 .fundo-animado {
     position: fixed;
     top: 0;
     left: 0;
     width: 100vw;
     height: 100vh;
-    z-index: -2; /* O segredo: isto atira o fundo para trás do texto e dos botões */
+    z-index: -2; /* Fica atrás de tudo */
     overflow: hidden;
     background: radial-gradient(circle, rgba(255, 255, 255, 0.2), rgba(0, 0, 0, 0.1));
 }
@@ -318,4 +61,323 @@ footer {
 @keyframes rotate-reverse {
     0% { transform: translate(-50%, -50%) rotate(0deg); }
     100% { transform: translate(-50%, -50%) rotate(-360deg); }
+}
+
+/* =========================================
+   Navegação (Header)
+   ========================================= */
+.navbar {
+    background-color: #1a1a1a;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.nav-links a:hover {
+    color: #ffcc00;
+}
+
+/* =========================================
+   Layout das Secções da Loja
+   ========================================= */
+.seccao-loja, .seccao-acai {
+    padding: 4rem 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 2rem;
+    color: #1a1a1a;
+    background: rgba(255, 255, 255, 0.5); /* Ajuda a ler o título por cima do fundo */
+    padding: 0.5rem;
+    border-radius: 8px;
+    display: inline-block;
+}
+
+.seccao-loja {
+    text-align: center;
+}
+
+/* O TRUQUE DO CSS GRID RESPONSIVO */
+.grid-produtos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+}
+
+.cartao-produto {
+    background: rgba(255, 255, 255, 0.9); /* Ligeiramente transparente */
+    padding: 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    text-align: center;
+    transition: transform 0.2s;
+}
+
+.cartao-produto:hover {
+    transform: translateY(-5px);
+}
+
+.cartao-produto img {
+    max-width: 100%;
+    border-radius: 4px;
+    margin-bottom: 1rem;
+}
+
+.preco {
+    font-size: 1.25rem;
+    font-weight: bold;
+    color: #27ae60;
+    margin: 1rem 0;
+}
+
+/* =========================================
+   Botões Especiais
+   ========================================= */
+
+/* Botão Adicionar (Produtos) - Efeito Lateral */
+.btn-adicionar {
+    padding: 15px 25px;
+    border: unset;
+    border-radius: 15px;
+    color: #212121;
+    z-index: 1;
+    background: #e8e8e8;
+    position: relative;
+    font-weight: 1000;
+    font-size: 17px;
+    box-shadow: 4px 8px 19px -3px rgba(0,0,0,0.27);
+    transition: all 250ms;
+    overflow: hidden;
+    cursor: pointer;
+    width: 100%;
+    margin-top: 10px;
+}
+
+.btn-adicionar::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 0;
+    border-radius: 15px;
+    background-color: #212121;
+    z-index: -1;
+    box-shadow: 4px 8px 19px -3px rgba(0,0,0,0.27);
+    transition: all 250ms;
+}
+
+.btn-adicionar:hover {
+    color: #e8e8e8;
+}
+
+.btn-adicionar:hover::before {
+    width: 100%;
+}
+
+/* Botão de Destaque (Açaí) - Efeito Circular */
+.btn-destaque {
+    --color: #6a1b9a;
+    font-family: inherit;
+    display: inline-block;
+    width: 100%;
+    height: 2.6em;
+    line-height: 2.5em;
+    position: relative;
+    cursor: pointer;
+    overflow: hidden;
+    border: 2px solid var(--color);
+    transition: color 0.5s;
+    z-index: 1;
+    font-size: 17px;
+    border-radius: 6px;
+    font-weight: bold;
+    color: var(--color);
+    background: transparent;
+    text-align: center;
+}
+
+.btn-destaque::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    background: var(--color);
+    height: 1500px;
+    width: 1500px;
+    border-radius: 50%;
+    top: 100%;
+    left: 100%;
+    transition: all 0.7s;
+}
+
+.btn-destaque:hover {
+    color: #fff;
+}
+
+.btn-destaque:hover::before {
+    top: -500px;
+    left: -500px;
+}
+
+/* =========================================
+   Layout do Construtor de Açaí
+   ========================================= */
+.container-acai {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    background: rgba(255, 255, 255, 0.9);
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.lista-toppings {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.resumo-pedido {
+    background: #f8f9fa;
+    padding: 1.5rem;
+    border-radius: 8px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+#preco-total {
+    font-size: 2rem;
+    font-weight: bold;
+    color: #6a1b9a;
+    display: block;
+    margin: 1rem 0;
+}
+
+/* =========================================
+   Contadores de Toppings do Açaí
+   ========================================= */
+.lista-toppings-contador {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    margin-bottom: 1.5rem;
+}
+
+.linha-contador {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #f4f4f9;
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    border: 1px solid #ddd;
+}
+
+.controles {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.controles button {
+    background: #6a1b9a;
+    color: white;
+    border: none;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 1.2rem;
+    line-height: 1;
+    transition: background 0.3s;
+}
+
+.controles button:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+}
+
+.qtd-topping {
+    font-weight: bold;
+    width: 20px;
+    text-align: center;
+}
+
+/* =========================================
+   Rodapé / Footer
+   ========================================= */
+footer {
+    background-color: #1a1a1a;
+    color: #f4f4f9;
+    padding: 3rem 2rem 1rem 2rem;
+    margin-top: 4rem;
+}
+
+.footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    border-bottom: 1px solid #333;
+    padding-bottom: 2rem;
+}
+
+.footer-info h3, .footer-links h3 , .footer-avaliation h3{
+    color: #ffcc00;
+    margin-bottom: 1rem;
+}
+
+.footer-info p , .footer-avaliation p {
+    margin-bottom: 0.5rem;
+    color: #ccc;
+}
+
+.footer-links ul {
+    list-style: none;
+}
+
+.footer-links li {
+    margin-bottom: 0.5rem;
+}
+
+.footer-links a, .footer-info a, .footer-avaliation a {
+    color: #ccc;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.footer-links a:hover, .footer-info a:hover, .footer-avaliation a:hover {
+    color: white;
+    text-decoration: underline;
+}
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 1.5rem;
+    font-size: 0.9rem;
+    color: #777;
 }

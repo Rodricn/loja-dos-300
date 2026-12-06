@@ -8,6 +8,10 @@
 </head>
 <body>
 
+    <!-- Fundo Animado Pastel -->
+    <div class="fundo-animado"></div>
+
+    <!-- Cabeçalho e Navegação -->
     <header>
         <nav class="navbar">
             <h1 class="logo">Loja dos 300</h1>
@@ -15,21 +19,20 @@
                 <li><a href="#mercearia">Mercearia</a></li>
                 <li><a href="#gomas">Gomas & Monsters</a></li>
                 <li><a href="#acai" class="btn-destaque">Monta o teu Açaí</a></li>
+                <!-- Carrinho de Compras -->
                 <li><a href="#carrinho" id="menu-carrinho" style="color: #ffcc00;">🛒 <span id="contador-carrinho">0</span> itens | <span id="total-carrinho">0.00</span>€</a></li>
             </ul>
         </nav>
     </header>
 
+    <!-- Conteúdo Principal da Loja -->
     <main>
-        <!-- Vamos construir os produtos aqui -->
-        <section id="hero">
-            <h2>Bem-vindo à Loja dos 300</h2>
-            <p>A tua mercearia de bairro. Agora com serviço de Açaí ao domicílio.</p>
-        </section>
+        
+        <!-- Secção 1: Mercearia Geral -->
         <section id="mercearia" class="seccao-loja">
             <h2>Mercearia Tradicional</h2>
             <div class="grid-produtos">
-                <!-- Estes produtos estão "hardcoded" hoje, mas no Dia 8 virão da Base de Dados -->
+                <!-- Produtos Hardcoded (Serão substituídos pela Base de Dados no Dia 5) -->
                 <div class="cartao-produto">
                     <img src="https://via.placeholder.com/200" alt="Arroz Agulha">
                     <h3>Arroz Agulha 1kg</h3>
@@ -59,7 +62,7 @@
                     <img src="https://via.placeholder.com/200" alt="Gomas Ursinho">
                     <h3>Gomas Ursinho (100g)</h3>
                     <p class="preco">1.00€</p>
-                    <button class="btn-adicionar" data-nome="Gomas Ursinho (100g)" data-preco="1.00">Adicionar</button>
+                    <button class="btn-adicionar" data-nome="Gomas Ursinho" data-preco="1.00">Adicionar</button>
                 </div>
             </div>
         </section>
@@ -68,47 +71,88 @@
         <section id="acai" class="seccao-acai">
             <h2>Monta o teu Açaí</h2>
             <div class="container-acai">
+                
+                <!-- Escolhas do Utilizador -->
                 <div class="opcoes-acai">
                     <h3>1. Escolhe o Tamanho</h3>
                     <select id="tamanho-acai">
-                        <option value="pequeno">Pequeno (300ml) - 3.50€</option>
-                        <option value="medio">Médio (500ml) - 5.00€</option>
-                        <option value="grande">Grande (700ml) - 6.50€</option>
+                        <!-- data-limite define as doses máximas de sólidos permitidas -->
+                        <option value="tamanho-3" data-limite="2">Copo 3.00€ (Até 2 Toppings)</option>
+                        <option value="tamanho-4" data-limite="3">Copo 4.00€ (Até 3 Toppings)</option>
+                        <option value="tamanho-6" data-limite="4">Copo 6.00€ (Até 4 Toppings)</option>
+                        <option value="tamanho-7" data-limite="5">Copo 7.00€ (Até 5 Toppings)</option>
                     </select>
 
-                    <h3>2. Escolhe até 3 Toppings (0.50€ cada)</h3>
+                    <h3>2. Toppings Sólidos (<span id="mostrador-restantes">2</span> doses livres)</h3>
+                    <div class="lista-toppings-contador">
+                        <!-- Topping 1 -->
+                        <div class="linha-contador">
+                            <span>Morango</span>
+                            <div class="controles">
+                                <button type="button" class="btn-menos" disabled>-</button>
+                                <span class="qtd-topping">0</span>
+                                <button type="button" class="btn-mais">+</button>
+                            </div>
+                        </div>
+                        <!-- Topping 2 -->
+                        <div class="linha-contador">
+                            <span>Banana</span>
+                            <div class="controles">
+                                <button type="button" class="btn-menos" disabled>-</button>
+                                <span class="qtd-topping">0</span>
+                                <button type="button" class="btn-mais">+</button>
+                            </div>
+                        </div>
+                        <!-- Topping 3 -->
+                        <div class="linha-contador">
+                            <span>Granola</span>
+                            <div class="controles">
+                                <button type="button" class="btn-menos" disabled>-</button>
+                                <span class="qtd-topping">0</span>
+                                <button type="button" class="btn-mais">+</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h3>3. Líquidos (Ilimitados)</h3>
                     <div class="lista-toppings">
-                        <label><input type="checkbox" class="topping" value="morango"> Morango</label>
-                        <label><input type="checkbox" class="topping" value="banana"> Banana</label>
-                        <label><input type="checkbox" class="topping" value="leite-condensado"> Leite Condensado</label>
-                        <label><input type="checkbox" class="topping" value="granola"> Granola</label>
+                        <label><input type="checkbox" class="topping-liquido" value="leite-condensado"> Leite Condensado</label>
+                        <label><input type="checkbox" class="topping-liquido" value="mel"> Mel</label>
                     </div>
                 </div>
 
+                <!-- Painel de Resumo do Pedido -->
                 <div class="resumo-pedido">
                     <h3>Resumo do Pedido</h3>
-                    <p>Total: <span id="preco-total">3.50€</span></p>
+                    <p>Total: <span id="preco-total">3.00€</span></p>
                     <button class="btn-destaque" id="btn-pedir-acai">Adicionar ao Carrinho</button>
                 </div>
+
             </div>
         </section>
+
     </main>
-<!-- Rodapé Completo -->
+
+    <!-- Rodapé Completo -->
     <footer id="contactos">
         <div class="footer-container">
             <!-- Informações da Loja -->
             <div class="footer-info">
                 <h3>Loja dos 300</h3>
-                <p><a href="https://www.google.com/maps/place/Loja+dos+300/@41.0975058,-8.6198709,21z/data=!4m6!3m5!1s0xd247b0044301f21:0x6c26a6862622d97f!8m2!3d41.0974937!4d-8.6195979!16s%2Fg%2F11p2tzxmrb?entry=ttu&g_ep=EgoyMDI2MTEzMC4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer">R. Boa Nova 9, 4405-535 Valadares</a></p>
-                <p>Aberto todos os dias: 09h00 - 20h00</p>
+                <p><a href="https://www.google.com/maps/place/Loja+dos+300/@41.0974937,-8.6958156,13z/data=!4m10!1m2!2m1!1sloja+dos+300!3m6!1s0xd247b0044301f21:0x6c26a6862622d97f!8m2!3d41.0974937!4d-8.6195979!15sCgxsb2phIGRvcyAzMDCSAQ1ncm9jZXJ5X3N0b3Jl4AEA!16s%2Fg%2F11p2tzxmrb?entry=ttu&g_ep=EgoyMDI2MTEzMC4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer">R. Boa Nova 9, 4405-535 Valadares</a></p>
+                <p>Aberto segunda a sexta: 09h00 - 19h00</p>
+                <p>Aberto sabado: 09h00 - 12h30 / 14h00 - 19h00</p>
+            </div>
+            <div class="footer-avaliation">
+                <h3>Avalia-nos</h3>
+                <p><a href="https://www.google.com/maps/place/Loja+dos+300/@41.0974937,-8.6958156,13z/data=!4m10!1m2!2m1!1sloja+dos+300!3m6!1s0xd247b0044301f21:0x6c26a6862622d97f!8m2!3d41.0974937!4d-8.6195979!15sCgxsb2phIGRvcyAzMDCSAQ1ncm9jZXJ5X3N0b3Jl4AEA!16s%2Fg%2F11p2tzxmrb?entry=ttu&g_ep=EgoyMDI2MTEzMC4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer">Se gostaste da experiência, deixa-nos uma avaliação no Google!</a></p>
             </div>
             
             <!-- Links Úteis e Suporte -->
             <div class="footer-links">
                 <h3>Suporte Técnico</h3>
                 <ul>
-                    <!-- O link abaixo pode apontar para a tab "Issues" do teu repositório GitHub -->
-                    <li><a href="https://github.com/teu-user/loja-dos-300/issues" target="_blank" rel="noopener noreferrer">Reportar um Bug no Site</a></li>
+                    <li><a href="https://github.com/rodricn/loja-dos-300/issues" target="_blank" rel="noopener noreferrer">Reportar um Bug no Site</a></li>
                 </ul>
             </div>
         </div>
@@ -118,6 +162,7 @@
         </div>
     </footer>
 
+    <!-- Ligação ao JavaScript -->
     <script src="js/main.js"></script>
 </body>
 </html>

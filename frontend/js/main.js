@@ -1,97 +1,140 @@
-console.log("Main.js carregado com sucesso. Sistema pronto.");
-// Selecionar os elementos do HTML (Manipulação do DOM)
-const selectTamanho = document.getElementById('tamanho-acai');
-const checkboxesToppings = document.querySelectorAll('.topping');
-const elementoPrecoTotal = document.getElementById('preco-total');
+// =========================================
+//   LÓGICA DO CONSTRUTOR DE AÇAÍ
+// =========================================
 
-// Preços base
-const precoTopping = 0.50;
+// 1. Selecionar os elementos do DOM
+const selectTamanho = document.getElementById('tamanho-acai');
+const elementoPrecoTotal = document.getElementById('preco-total');
+const mostradorRestantes = document.getElementById('mostrador-restantes');
+
+const botoesMais = document.querySelectorAll('.btn-mais');
+const botoesMenos = document.querySelectorAll('.btn-menos');
+const textQs = document.querySelectorAll('.qtd-topping');
+const checkboxesLiquidos = document.querySelectorAll('.topping-liquido'); // Para os resetar no fim
+
 const precosTamanho = {
-    'pequeno': 3.50,
-    'medio': 5.00,
-    'grande': 6.50
+    'tamanho-3': 3.00,
+    'tamanho-4': 4.00,
+    'tamanho-6': 6.00,
+    'tamanho-7': 7.00
 };
 
-// Função que calcula e atualiza o preço no ecrã
+// 2. Atualizar o preço fixo do copo
 function atualizarPreco() {
-    // 1. Ir buscar o preço do tamanho selecionado
     const tamanhoEscolhido = selectTamanho.value;
-    let total = precosTamanho[tamanhoEscolhido];
-
-    // 2. Somar o preço de cada topping que estiver selecionado
-    checkboxesToppings.forEach(function(checkbox) {
-        if (checkbox.checked) {
-            total += precoTopping;
-        }
-    });
-
-    // 3. Atualizar o texto no HTML com o valor formatado (ex: 4.50€)
+    const total = precosTamanho[tamanhoEscolhido];
     elementoPrecoTotal.textContent = total.toFixed(2) + '€';
 }
 
-// Escutar as alterações no tamanho do açaí
-selectTamanho.addEventListener('change', atualizarPreco);
+// 3. Controlar os contadores e o limite máximo
+function gerirLimites() {
+    const opcaoSelecionada = selectTamanho.options[selectTamanho.selectedIndex];
+    const limiteMaximo = parseInt(opcaoSelecionada.getAttribute('data-limite'));
 
-// Escutar os cliques em qualquer checkbox de topping
-checkboxesToppings.forEach(function(checkbox) {
-    checkbox.addEventListener('change', atualizarPreco);
+    let totalDosesPedidas = 0;
+    textQs.forEach(function(span) {
+        totalDosesPedidas += parseInt(span.textContent);
+    });
+
+    mostradorRestantes.textContent = limiteMaximo - totalDosesPedidas;
+
+    // Bloquear/Desbloquear "+"
+    botoesMais.forEach(function(botao) {
+        botao.disabled = (totalDosesPedidas >= limiteMaximo);
+    });
+
+    // Bloquear/Desbloquear "-"
+    botoesMenos.forEach(function(botao) {
+        const quantidadeDesteTopping = parseInt(botao.nextElementSibling.textContent);
+        botao.disabled = (quantidadeDesteTopping === 0);
+    });
+}
+
+// 4. Eventos dos botões "+" e "-"
+botoesMais.forEach(function(botao) {
+    botao.addEventListener('click', function() {
+        const spanQtd = this.previousElementSibling;
+        spanQtd.textContent = parseInt(spanQtd.textContent) + 1;
+        gerirLimites();
+    });
 });
 
+botoesMenos.forEach(function(botao) {
+    botao.addEventListener('click', function() {
+        const spanQtd = this.nextElementSibling;
+        spanQtd.textContent = parseInt(spanQtd.textContent) - 1;
+        gerirLimites();
+    });
+});
 
-let carrinho = []; // Array vazio que vai guardar os objetos dos produtos
+// 5. Evento de mudança do tamanho do copo (Limpa as escolhas para evitar erros)
+selectTamanho.addEventListener('change', function() {
+    textQs.forEach(function(span) {
+        span.textContent = '0';
+    });
+    checkboxesLiquidos.forEach(function(checkbox) {
+        checkbox.checked = false;
+    });
+    atualizarPreco();
+    gerirLimites();
+});
 
-// 2. Selecionar os elementos do cabeçalho
+// Inicializar estado do Açaí ao carregar a página
+atualizarPreco();
+gerirLimites();
+
+
+// =========================================
+//   LÓGICA DO CARRINHO DE COMPRAS
+// =========================================
+
+// 1. O Estado (State)
+let carrinho = [];
+
+// 2. Selecionar elementos do cabeçalho
 const spanContador = document.getElementById('contador-carrinho');
 const spanTotal = document.getElementById('total-carrinho');
 
-// 3. Função para atualizar a interface (UI)
+// 3. Atualizar a Interface do Carrinho
 function atualizarCarrinhoUI() {
-    // Atualiza o número de itens
     spanContador.textContent = carrinho.length;
-
-    // Calcula o total usando o método .reduce()
     const valorTotal = carrinho.reduce(function(soma, item) {
         return soma + item.preco;
-    }, 0); // 0 é o valor inicial da soma
-
-    // Atualiza o texto no cabeçalho com 2 casas decimais
+    }, 0);
     spanTotal.textContent = valorTotal.toFixed(2);
 }
 
-// 4. Capturar os cliques nos produtos simples (Mercearia e Monsters)
+// 4. Adicionar produtos da Mercearia e Gomas
 const botoesAdicionar = document.querySelectorAll('.btn-adicionar');
 
 botoesAdicionar.forEach(function(botao) {
     botao.addEventListener('click', function() {
-        // Ir buscar os dados que colocámos no HTML (data-nome e data-preco)
         const nomeProduto = this.getAttribute('data-nome');
         const precoProduto = parseFloat(this.getAttribute('data-preco'));
-
-        // Adicionar o objeto ao array do carrinho
-        carrinho.push({ nome: nomeProduto, preco: precoProduto });
         
-        // Chamar a função que atualiza o cabeçalho
+        carrinho.push({ nome: nomeProduto, preco: precoProduto });
         atualizarCarrinhoUI();
     });
 });
 
-// 5. Capturar o clique no botão do Açaí
+// 5. Adicionar Açaí ao Carrinho
 const btnPedirAcai = document.getElementById('btn-pedir-acai');
 
 btnPedirAcai.addEventListener('click', function() {
-    // Ir buscar o preço total que a outra função do Açaí já calculou
     const textoPrecoAcai = document.getElementById('preco-total').textContent;
-    // Tirar o símbolo '€' para podermos converter em número
     const precoFinalAcai = parseFloat(textoPrecoAcai.replace('€', ''));
 
-    // Adicionar ao carrinho
     carrinho.push({ nome: "Açaí Personalizado", preco: precoFinalAcai });
     atualizarCarrinhoUI();
 
-    // Feedback visual opcional: resetar o açaí para os valores base
-    selectTamanho.value = 'pequeno';
-    checkboxesToppings.forEach(function(checkbox) {
+    // Resetar o construtor visualmente após adicionar ao carrinho
+    selectTamanho.value = 'tamanho-3';
+    textQs.forEach(function(span) {
+        span.textContent = '0';
+    });
+    checkboxesLiquidos.forEach(function(checkbox) {
         checkbox.checked = false;
     });
-    atualizarPreco(); // Função do Dia 3 para voltar o mostrador a 3.50€
+    atualizarPreco();
+    gerirLimites();
 });
