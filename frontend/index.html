@@ -20,7 +20,9 @@
                 <li><a href="#gomas">Gomas & Monsters</a></li>
                 <li><a href="#acai" class="btn-destaque">Monta o teu Açaí</a></li>
                 <!-- Carrinho de Compras -->
-                <li><a href="#carrinho" id="menu-carrinho" style="color: #ffcc00;">🛒 <span id="contador-carrinho">0</span> itens | <span id="total-carrinho">0.00</span>€</a></li>
+                <div id="btn-abrir-carrinho" class="resumo-carrinho">
+                    🛒 <span id="contador-carrinho">0</span> itens | <span id="total-carrinho">0.00</span>€
+                </div>
             </ul>
         </nav>
     </header>
@@ -174,6 +176,29 @@
             <p>&copy; 2026 Loja dos 300. Desenvolvido por Rodrigo Nunes.</p>
         </div>
     </footer>
+    <div id="overlay-carrinho" class="overlay-carrinho"></div>
+
+    <aside id="gaveta-carrinho" class="gaveta-carrinho">
+        <div class="gaveta-header">
+            <h2>O Teu Carrinho</h2>
+            <button type="button" id="btn-fechar-carrinho" class="btn-fechar-gaveta">&times;</button>
+        </div>
+
+        <div id="lista-carrinho" class="lista-carrinho"></div>
+
+        <div class="gaveta-footer">
+            <div class="gaveta-total">
+                <span>Total:</span>
+                <strong id="gaveta-valor-total">0.00€</strong>
+            </div>
+            <button type="button" id="btn-limpar-carrinho" class="btn-secundario">Limpar Carrinho</button>
+            <button type="button" id="btn-checkout" class="btn-primario">Finalizar Encomenda</button>
+        </div>
+    </aside>
+    <div id="toast-notificacao" class="toast-notificacao" role="status" aria-live="polite">
+    <span id="toast-mensagem"></span>
+    <span class="toast-acao">Ver carrinho</span>
+    </div>
 
     <!-- Ligação ao JavaScript -->
     <script src="js/main.js"></script>

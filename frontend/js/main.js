@@ -1,13 +1,13 @@
-// =========================================
-//   1. CARREGAMENTO DA API (Node.js/SQLite)
-// =========================================
 async function carregarProdutos() {
     try {
         const resposta = await fetch('http://localhost:3000/api/produtos');
         const produtos = await resposta.json();
-        
+
         const grelhaMercearia = document.getElementById('grelha-mercearia');
         const grelhaGomas = document.getElementById('grelha-gomas');
+
+        grelhaMercearia.innerHTML = '';
+        grelhaGomas.innerHTML = '';
 
         produtos.forEach(produto => {
             const cartaoHTML = `
@@ -19,28 +19,21 @@ async function carregarProdutos() {
                 </div>
             `;
 
-            if (produto.categoria_nome === "Mercearia") {
+            if (produto.categoria_nome === 'Mercearia') {
                 grelhaMercearia.innerHTML += cartaoHTML;
-            } else if (produto.categoria_nome === "Gomas & Monsters") {
+            } else if (produto.categoria_nome === 'Gomas & Monsters') {
                 grelhaGomas.innerHTML += cartaoHTML;
             }
         });
 
-        // Só depois de desenhar os produtos é que ativamos os botões
         reativarBotoesCarrinho();
-
     } catch (erro) {
-        console.error("Erro ao ir buscar produtos à API:", erro);
+        console.error('Erro ao ir buscar produtos à API:', erro);
     }
 }
 
-// O gatilho: corre a função quando a página HTML acaba de abrir
 window.addEventListener('DOMContentLoaded', carregarProdutos);
 
-
-// =========================================
-//   2. LÓGICA DO CONSTRUTOR DE AÇAÍ
-// =========================================
 const radiosTamanho = document.querySelectorAll('input[name="tamanho"]');
 const elementoPrecoTotal = document.getElementById('preco-total');
 const mostradorRestantes = document.getElementById('mostrador-restantes');
@@ -72,101 +65,225 @@ function gerirLimites() {
     const limiteMaximo = parseInt(selecionado.getAttribute('data-limite'));
 
     let totalDosesPedidas = 0;
-    textQs.forEach(function(span) {
+    textQs.forEach(span => {
         totalDosesPedidas += parseInt(span.textContent);
     });
 
     mostradorRestantes.textContent = limiteMaximo - totalDosesPedidas;
 
-    // Controla os bloqueios dos botões
-    botoesMais.forEach(function(botao) {
-        botao.disabled = (totalDosesPedidas >= limiteMaximo);
+    botoesMais.forEach(botao => {
+        botao.disabled = totalDosesPedidas >= limiteMaximo;
     });
 
-    botoesMenos.forEach(function(botao) {
+    botoesMenos.forEach(botao => {
         const quantidadeDesteTopping = parseInt(botao.nextElementSibling.textContent);
-        botao.disabled = (quantidadeDesteTopping === 0);
+        botao.disabled = quantidadeDesteTopping === 0;
     });
 }
 
-// Ativa os cliques no botão de MAIS
-botoesMais.forEach(function(botao) {
-    botao.addEventListener('click', function() {
+botoesMais.forEach(botao => {
+    botao.addEventListener('click', function () {
         const spanQtd = this.previousElementSibling;
         spanQtd.textContent = parseInt(spanQtd.textContent) + 1;
         gerirLimites();
     });
 });
 
-// Ativa os cliques no botão de MENOS
-botoesMenos.forEach(function(botao) {
-    botao.addEventListener('click', function() {
+botoesMenos.forEach(botao => {
+    botao.addEventListener('click', function () {
         const spanQtd = this.nextElementSibling;
         spanQtd.textContent = parseInt(spanQtd.textContent) - 1;
         gerirLimites();
     });
 });
 
-// Limpa tudo se o utilizador trocar o tamanho do copo a meio
-radiosTamanho.forEach(function(radio) {
-    radio.addEventListener('change', function() {
-        textQs.forEach(function(span) { span.textContent = '0'; });
-        checkboxesLiquidos.forEach(function(checkbox) { checkbox.checked = false; });
+radiosTamanho.forEach(radio => {
+    radio.addEventListener('change', () => {
+        textQs.forEach(span => { span.textContent = '0'; });
+        checkboxesLiquidos.forEach(cb => { cb.checked = false; });
         atualizarPreco();
         gerirLimites();
     });
 });
 
-// Corre as verificações pela primeira vez ao abrir o site
 atualizarPreco();
 gerirLimites();
 
+const CHAVE_STORAGE = 'loja300_carrinho';
+let carrinho = carregarCarrinhoGuardado();
 
-// =========================================
-//   3. LÓGICA DO CARRINHO DE COMPRAS
-// =========================================
-let carrinho = [];
 const spanContador = document.getElementById('contador-carrinho');
 const spanTotal = document.getElementById('total-carrinho');
+const gavetaCarrinho = document.getElementById('gaveta-carrinho');
+const overlayCarrinho = document.getElementById('overlay-carrinho');
+const listaCarrinho = document.getElementById('lista-carrinho');
+const gavetaValorTotal = document.getElementById('gaveta-valor-total');
+const btnAbrirCarrinho = document.getElementById('btn-abrir-carrinho');
+const btnFecharCarrinho = document.getElementById('btn-fechar-carrinho');
+const btnLimparCarrinho = document.getElementById('btn-limpar-carrinho');
+const btnCheckout = document.getElementById('btn-checkout');
+const toastNotificacao = document.getElementById('toast-notificacao');
+const toastMensagem = document.getElementById('toast-mensagem');
+let timerToast;
 
-function atualizarCarrinhoUI() {
-    spanContador.textContent = carrinho.length;
-    const valorTotal = carrinho.reduce(function(soma, item) {
-        return soma + item.preco;
-    }, 0);
-    spanTotal.textContent = valorTotal.toFixed(2);
+function esconderToast() {
+    clearTimeout(timerToast);
+    toastNotificacao.classList.remove('visivel');
 }
 
-// Esta função é chamada lá no topo pela API, mal os produtos chegam
+function mostrarToast(texto) {
+    clearTimeout(timerToast);
+    toastMensagem.textContent = texto;
+    toastNotificacao.classList.add('visivel');
+    timerToast = setTimeout(esconderToast, 3500);
+}
+
+toastNotificacao.addEventListener('click', () => {
+    esconderToast();
+    abrirGaveta();
+});
+
+function carregarCarrinhoGuardado() {
+    try {
+        const guardado = localStorage.getItem(CHAVE_STORAGE);
+        return guardado ? JSON.parse(guardado) : [];
+    } catch {
+        return [];
+    }
+}
+
+function guardarCarrinho() {
+    localStorage.setItem(CHAVE_STORAGE, JSON.stringify(carrinho));
+}
+
+function abrirGaveta() {
+    gavetaCarrinho.classList.add('aberto');
+    overlayCarrinho.classList.add('aberto');
+}
+
+function fecharGaveta() {
+    gavetaCarrinho.classList.remove('aberto');
+    overlayCarrinho.classList.remove('aberto');
+}
+
+if (btnAbrirCarrinho) btnAbrirCarrinho.addEventListener('click', abrirGaveta);
+btnFecharCarrinho.addEventListener('click', fecharGaveta);
+overlayCarrinho.addEventListener('click', fecharGaveta);
+
+function adicionarAoCarrinho(nome, preco, detalhes = '') {
+    const existente = carrinho.find(item => item.nome === nome && item.detalhes === detalhes);
+    if (existente) {
+        existente.quantidade += 1;
+    } else {
+        carrinho.push({ nome, preco, detalhes, quantidade: 1 });
+    }
+    guardarCarrinho();
+    atualizarCarrinhoUI();
+    mostrarToast('Item adicionado com sucesso ao carrinho');
+}
+
+function atualizarCarrinhoUI() {
+    const totalItens = carrinho.reduce((soma, item) => soma + item.quantidade, 0);
+    const valorTotal = carrinho.reduce((soma, item) => soma + (item.preco * item.quantidade), 0);
+
+    spanContador.textContent = totalItens;
+    spanTotal.textContent = valorTotal.toFixed(2);
+    gavetaValorTotal.textContent = valorTotal.toFixed(2) + '€';
+    btnCheckout.disabled = carrinho.length === 0;
+
+    if (carrinho.length === 0) {
+        listaCarrinho.innerHTML = '<p class="carrinho-vazio">O teu carrinho está vazio.</p>';
+        return;
+    }
+
+    listaCarrinho.innerHTML = carrinho.map((item, index) => `
+        <div class="item-carrinho">
+            <div class="item-info">
+                <h4>${item.nome}</h4>
+                ${item.detalhes ? `<p class="item-detalhes">${item.detalhes}</p>` : ''}
+                <span class="item-preco">${(item.preco * item.quantidade).toFixed(2)}€</span>
+            </div>
+            <div class="item-acoes">
+                <button type="button" class="btn-qtd-carrinho" data-acao="menos" data-index="${index}">-</button>
+                <span>${item.quantidade}</span>
+                <button type="button" class="btn-qtd-carrinho" data-acao="mais" data-index="${index}">+</button>
+                <button type="button" class="btn-remover-item" data-acao="remover" data-index="${index}">&times;</button>
+            </div>
+        </div>
+    `).join('');
+}
+
+listaCarrinho.addEventListener('click', event => {
+    const botao = event.target.closest('button[data-acao]');
+    if (!botao) return;
+
+    const index = parseInt(botao.getAttribute('data-index'));
+    const acao = botao.getAttribute('data-acao');
+
+    if (acao === 'mais') {
+        carrinho[index].quantidade += 1;
+    } else if (acao === 'menos') {
+        carrinho[index].quantidade -= 1;
+        if (carrinho[index].quantidade <= 0) carrinho.splice(index, 1);
+    } else if (acao === 'remover') {
+        carrinho.splice(index, 1);
+    }
+
+    guardarCarrinho();
+    atualizarCarrinhoUI();
+});
+
+btnLimparCarrinho.addEventListener('click', () => {
+    carrinho = [];
+    guardarCarrinho();
+    atualizarCarrinhoUI();
+});
+
 function reativarBotoesCarrinho() {
     const botoesAdicionar = document.querySelectorAll('.btn-adicionar');
 
-    botoesAdicionar.forEach(function(botao) {
-        botao.addEventListener('click', function() {
+    botoesAdicionar.forEach(botao => {
+        botao.addEventListener('click', function () {
             const nomeProduto = this.getAttribute('data-nome');
             const precoProduto = parseFloat(this.getAttribute('data-preco'));
-            
-            carrinho.push({ nome: nomeProduto, preco: precoProduto });
-            atualizarCarrinhoUI();
+            adicionarAoCarrinho(nomeProduto, precoProduto);
         });
     });
 }
 
 const btnPedirAcai = document.getElementById('btn-pedir-acai');
 
-// Adiciona o Açaí configurado ao carrinho
-btnPedirAcai.addEventListener('click', function() {
-    const textoPrecoAcai = document.getElementById('preco-total').textContent;
-    const precoFinalAcai = parseFloat(textoPrecoAcai.replace('€', ''));
+btnPedirAcai.addEventListener('click', () => {
+    const selecionado = getTamanhoSelecionado();
+    const precoFinalAcai = precosTamanho[selecionado.value];
 
-    carrinho.push({ nome: "Açaí Personalizado", preco: precoFinalAcai });
-    atualizarCarrinhoUI();
+    const solidos = [];
+    document.querySelectorAll('.linha-contador').forEach(linha => {
+        const qtd = parseInt(linha.querySelector('.qtd-topping').textContent);
+        if (qtd > 0) {
+            const nomeTopping = linha.querySelector('span').textContent.trim();
+            solidos.push(`${qtd}x ${nomeTopping}`);
+        }
+    });
 
-    // Limpa a interface do Açaí para a próxima encomenda
+    const liquidos = [];
+    checkboxesLiquidos.forEach(cb => {
+        if (cb.checked) {
+            liquidos.push(cb.parentElement.textContent.trim());
+        }
+    });
+
+    const listaDetalhes = [...solidos, ...liquidos];
+    const detalhesTexto = listaDetalhes.length > 0 ? listaDetalhes.join(', ') : 'Sem toppings';
+
+    adicionarAoCarrinho(`Açaí (${precoFinalAcai.toFixed(2)}€)`, precoFinalAcai, detalhesTexto);
+
     document.querySelector('input[value="tamanho-3"]').checked = true;
-    textQs.forEach(function(span) { span.textContent = '0'; });
-    checkboxesLiquidos.forEach(function(checkbox) { checkbox.checked = false; });
-    
+    textQs.forEach(span => { span.textContent = '0'; });
+    checkboxesLiquidos.forEach(cb => { cb.checked = false; });
+
     atualizarPreco();
     gerirLimites();
 });
+
+atualizarCarrinhoUI();
