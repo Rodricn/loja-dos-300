@@ -1,6 +1,6 @@
 async function carregarProdutos() {
     try {
-        const resposta = await fetch('http://localhost:3000/api/produtos');
+        const resposta = await fetch('/api/produtos');
         const produtos = await resposta.json();
 
         const grelhaMercearia = document.getElementById('grelha-mercearia');
