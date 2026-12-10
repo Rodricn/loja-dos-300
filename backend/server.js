@@ -1,18 +1,21 @@
-// 1. Importar as dependências
 const express = require('express');
 const sqlite3 = require('sqlite3').verbose();
 const cors = require('cors');
+const path = require('path');
+const fs = require('fs');
 
-// 2. Inicializar a aplicação Express
 const app = express();
 const PORT = 3000;
 
-// 3. Middlewares (Os "seguranças" e "tradutores" da porta)
-app.use(cors()); // Permite que o front-end (noutra porta/ficheiro) faça pedidos à API sem ser bloqueado
-app.use(express.json()); // Ensina o servidor a ler dados em formato JSON
+app.use(cors());
+app.use(express.static(path.join(__dirname, '../frontend')));
+app.use(express.json());
 
-// 4. Ligar à Base de Dados
-const db = new sqlite3.Database('./loja.db', (err) => {
+const dataDir = path.join(__dirname, 'data');
+fs.mkdirSync(dataDir, { recursive: true });
+const dbPath = path.join(dataDir, 'loja.db');
+
+const db = new sqlite3.Database(dbPath, (err) => {
     if (err) {
         console.error("Erro ao ligar ao SQLite:", err.message);
     } else {

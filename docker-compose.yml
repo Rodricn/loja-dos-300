@@ -1,0 +1,9 @@
+services:
+  loja-dos-300:
+    build: .
+    container_name: loja-dos-300
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./backend/data:/app/backend/data

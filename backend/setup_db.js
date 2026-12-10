@@ -1,7 +1,13 @@
 const sqlite3 = require('sqlite3').verbose();
+const path = require('path');
+const fs = require('fs');
+
+const dataDir = path.join(__dirname, 'data');
+fs.mkdirSync(dataDir, { recursive: true });
+const dbPath = path.join(dataDir, 'loja.db');
 
 // 1. Cria a base de dados (se não existir) na pasta backend
-const db = new sqlite3.Database('./loja.db', (err) => {
+const db = new sqlite3.Database(dbPath, (err) => {
     if (err) {
         console.error("Erro ao criar base de dados:", err.message);
     } else {
