@@ -10,8 +10,8 @@
 body {
     font-family: Arial, sans-serif;
     color: #333;
-    /* Fundo de fallback caso a animação falhe */
     background: linear-gradient(135deg, #ffe8f3, #d9f3ff);
+    overflow-x: hidden;
 }
 
 /* =========================================
@@ -23,7 +23,7 @@ body {
     left: 0;
     width: 100vw;
     height: 100vh;
-    z-index: -2; /* Fica atrás de tudo */
+    z-index: -2;
     overflow: hidden;
     background: radial-gradient(circle, rgba(255, 255, 255, 0.2), rgba(0, 0, 0, 0.1));
 }
@@ -64,111 +64,336 @@ body {
 }
 
 /* =========================================
-   Navegação (Header)
+   Navegação (Header Fixo + 3 Barras)
    ========================================= */
+.header-fixo {
+    position: sticky;
+    top: 0;
+    z-index: 200;
+}
+
 .navbar {
     background-color: #1a1a1a;
     color: white;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 1rem 2rem;
+    padding: 0.9rem 2rem;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.22);
 }
 
-.nav-links {
-    list-style: none;
+.logo {
+    font-size: 1.5rem;
+    letter-spacing: 0.4px;
+}
+
+.btn-menu-lista {
+    position: relative;
     display: flex;
-    gap: 1.5rem;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 46px;
+    height: 46px;
+    padding: 11px;
+    background: #2b2b2b;
+    border: 1px solid #444;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.15s ease;
+}
+
+.btn-menu-lista:hover {
+    background: #3a3a3a;
+    transform: scale(1.04);
+}
+
+.btn-menu-lista .barra {
+    display: block;
+    width: 100%;
+    height: 3px;
+    background: #ffffff;
+    border-radius: 2px;
+}
+
+.badge-contador {
+    position: absolute;
+    top: -7px;
+    right: -7px;
+    min-width: 23px;
+    height: 23px;
+    padding: 0 5px;
+    border-radius: 999px;
+    background: #e53935;
+    color: #ffffff;
+    font-size: 0.78rem;
+    font-weight: 700;
+    display: flex;
     align-items: center;
-}
-
-.nav-links a {
-    color: white;
-    text-decoration: none;
-    font-weight: bold;
-}
-
-.nav-links a:hover {
-    color: #ffcc00;
+    justify-content: center;
+    border: 2px solid #1a1a1a;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
 }
 
 /* =========================================
-   Layout das Secções da Loja
+   Catálogo: Pesquisa, Filtros e Carrossel
    ========================================= */
-.seccao-loja, .seccao-acai {
-    padding: 4rem 2rem;
-    max-width: 1200px;
-    margin: 0 auto;
+.seccao-catalogo {
+    padding: 2.5rem 0 2rem;
+    width: 100%;
 }
 
-h2 {
+.catalogo-topo {
+    max-width: 1100px;
+    margin: 0 auto 1.25rem;
+    padding: 0 1.5rem;
     text-align: center;
-    margin-bottom: 2rem;
+}
+
+.seccao-catalogo h2,
+.seccao-acai h2 {
+    text-align: center;
+    margin-bottom: 1.5rem;
     color: #1a1a1a;
-    background: rgba(255, 255, 255, 0.5); /* Ajuda a ler o título por cima do fundo */
-    padding: 0.5rem;
+    background: rgba(255, 255, 255, 0.6);
+    padding: 0.5rem 1.2rem;
     border-radius: 8px;
     display: inline-block;
 }
 
-.seccao-loja {
-    text-align: center;
+.barra-controlos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    align-items: center;
+    justify-content: center;
+    margin-top: 0.5rem;
 }
 
-/* O TRUQUE DO CSS GRID RESPONSIVO */
-.grid-produtos {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 2rem;
+.caixa-pesquisa {
+    flex: 1 1 280px;
+    max-width: 560px;
 }
 
-.cartao-produto {
-    background: rgba(255, 255, 255, 0.9); /* Ligeiramente transparente */
-    padding: 1.5rem;
+.caixa-pesquisa input {
+    width: 100%;
+    padding: 0.8rem 1.1rem;
+    border: 2px solid rgba(255, 255, 255, 0.85);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.92);
+    font-size: 0.98rem;
+    color: #222;
+    outline: none;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.caixa-pesquisa input:focus {
+    border-color: #6a1b9a;
+    box-shadow: 0 4px 14px rgba(106, 27, 154, 0.18);
+}
+
+.menu-filtros {
+    position: relative;
+}
+
+.btn-filtros {
+    padding: 0.8rem 1.2rem;
+    background: rgba(255, 255, 255, 0.92);
+    border: 2px solid rgba(255, 255, 255, 0.85);
+    border-radius: 12px;
+    font-size: 0.95rem;
+    color: #222;
+    cursor: pointer;
+    white-space: nowrap;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.btn-filtros:hover {
+    border-color: #6a1b9a;
+    background: #ffffff;
+}
+
+.dropdown-filtros {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 8px);
+    min-width: 210px;
+    background: #ffffff;
+    border: 1px solid #e2e2ea;
+    border-radius: 12px;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.16);
+    padding: 0.45rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    z-index: 150;
+}
+
+.dropdown-filtros[hidden] {
+    display: none;
+}
+
+.opcao-filtro {
+    text-align: left;
+    padding: 0.65rem 0.85rem;
+    border: none;
+    background: transparent;
     border-radius: 8px;
-    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    cursor: pointer;
+    font-size: 0.94rem;
+    color: #333;
+    transition: background 0.15s ease;
+}
+
+.opcao-filtro:hover {
+    background: #f3eaf9;
+}
+
+.opcao-filtro.ativo {
+    background: #6a1b9a;
+    color: #ffffff;
+    font-weight: bold;
+}
+
+/* Carrossel Infinito */
+.carrossel-viewport {
+    width: 100%;
+    overflow: hidden;
+    padding: 1rem 0 1.5rem;
+    mask-image: linear-gradient(to right, transparent, black 4%, black 96%, transparent);
+    -webkit-mask-image: linear-gradient(to right, transparent, black 4%, black 96%, transparent);
+}
+
+.carrossel-faixa {
+    display: flex;
+    width: max-content;
+    gap: 0;
+    will-change: transform;
+}
+
+.carrossel-grupo {
+    display: flex;
+    gap: 1.5rem;
+    padding-right: 1.5rem; /* Igual ao gap para transição invisível no loop */
+}
+
+.carrossel-faixa.animar {
+    animation: deslizar-infinito 30s linear infinite;
+}
+
+/* Pausa ao passar o rato por cima ou tocar no telemóvel */
+.carrossel-faixa.animar:hover,
+.carrossel-faixa.animar.pausado {
+    animation-play-state: paused;
+}
+
+/* Modo estático para resultados de pesquisa curtos */
+.carrossel-faixa.estatico {
+    width: 100%;
+    justify-content: center;
+    padding: 0 1.5rem;
+}
+
+.carrossel-faixa.estatico .carrossel-grupo {
+    flex-wrap: wrap;
+    justify-content: center;
+    padding-right: 0;
+}
+
+@keyframes deslizar-infinito {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+.estado-catalogo {
     text-align: center;
-    transition: transform 0.2s;
+    padding: 2rem;
+    background: rgba(255, 255, 255, 0.85);
+    border-radius: 10px;
+    color: #555;
+    font-weight: bold;
+}
+
+/* Cartões de Produto */
+.cartao-produto {
+    flex: 0 0 240px;
+    background: rgba(255, 255, 255, 0.93);
+    padding: 1.2rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .cartao-produto:hover {
-    transform: translateY(-5px);
+    transform: translateY(-6px);
+    box-shadow: 0 10px 22px rgba(0, 0, 0, 0.16);
 }
 
 .cartao-produto img {
-    max-width: 100%;
-    border-radius: 4px;
-    margin-bottom: 1rem;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 0.75rem;
+    background: #f2f2f5;
+}
+
+.tag-categoria {
+    display: inline-block;
+    align-self: center;
+    font-size: 0.72rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    color: #6a1b9a;
+    background: #f3e5f5;
+    padding: 0.22rem 0.6rem;
+    border-radius: 999px;
+    margin-bottom: 0.5rem;
+}
+
+.cartao-produto h3 {
+    font-size: 1.05rem;
+    color: #222;
+    margin-bottom: 0.35rem;
 }
 
 .preco {
     font-size: 1.25rem;
     font-weight: bold;
     color: #27ae60;
-    margin: 1rem 0;
+    margin: 0.6rem 0;
 }
 
 /* =========================================
    Botões Especiais
    ========================================= */
-
-/* Botão Adicionar (Produtos) - Efeito Lateral */
 .btn-adicionar {
-    padding: 15px 25px;
+    padding: 12px 18px;
     border: unset;
-    border-radius: 15px;
+    border-radius: 12px;
     color: #212121;
     z-index: 1;
     background: #e8e8e8;
     position: relative;
-    font-weight: 1000;
-    font-size: 17px;
-    box-shadow: 4px 8px 19px -3px rgba(0,0,0,0.27);
+    font-weight: 800;
+    font-size: 0.95rem;
+    box-shadow: 4px 8px 19px -3px rgba(0, 0, 0, 0.22);
     transition: all 250ms;
     overflow: hidden;
     cursor: pointer;
     width: 100%;
-    margin-top: 10px;
+    margin-top: 8px;
 }
 
 .btn-adicionar::before {
@@ -178,10 +403,9 @@ h2 {
     left: 0;
     height: 100%;
     width: 0;
-    border-radius: 15px;
+    border-radius: 12px;
     background-color: #212121;
     z-index: -1;
-    box-shadow: 4px 8px 19px -3px rgba(0,0,0,0.27);
     transition: all 250ms;
 }
 
@@ -193,7 +417,6 @@ h2 {
     width: 100%;
 }
 
-/* Botão de Destaque (Açaí) - Efeito Circular */
 .btn-destaque {
     --color: #6a1b9a;
     font-family: inherit;
@@ -240,14 +463,27 @@ h2 {
 /* =========================================
    Layout do Construtor de Açaí
    ========================================= */
+.seccao-acai {
+    padding: 2.5rem 2rem 4rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    text-align: center;
+}
+
 .container-acai {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
     gap: 2rem;
-    background: rgba(255, 255, 255, 0.9);
+    background: rgba(255, 255, 255, 0.92);
     padding: 2rem;
-    border-radius: 8px;
-    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    text-align: left;
+}
+
+.opcoes-acai h3 {
+    margin-bottom: 0.85rem;
+    color: #222;
 }
 
 .lista-toppings {
@@ -275,9 +511,7 @@ h2 {
     margin: 1rem 0;
 }
 
-/* =========================================
-   Contadores de Toppings do Açaí
-   ========================================= */
+/* Contadores de Toppings */
 .lista-toppings-contador {
     display: flex;
     flex-direction: column;
@@ -290,7 +524,7 @@ h2 {
     justify-content: space-between;
     align-items: center;
     background: #f4f4f9;
-    padding: 0.5rem 1rem;
+    padding: 0.6rem 1rem;
     border-radius: 6px;
     border: 1px solid #ddd;
 }
@@ -298,15 +532,15 @@ h2 {
 .controles {
     display: flex;
     align-items: center;
-    gap: 1rem;
+    gap: 0.9rem;
 }
 
 .controles button {
     background: #6a1b9a;
     color: white;
     border: none;
-    width: 30px;
-    height: 30px;
+    width: 36px;
+    height: 36px;
     border-radius: 50%;
     cursor: pointer;
     font-weight: bold;
@@ -322,70 +556,11 @@ h2 {
 
 .qtd-topping {
     font-weight: bold;
-    width: 20px;
+    width: 22px;
     text-align: center;
 }
 
-/* =========================================
-   Rodapé / Footer
-   ========================================= */
-footer {
-    background-color: #1a1a1a;
-    color: #f4f4f9;
-    padding: 3rem 2rem 1rem 2rem;
-    margin-top: 4rem;
-}
-
-.footer-container {
-    max-width: 1200px;
-    margin: 0 auto;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 2rem;
-    border-bottom: 1px solid #333;
-    padding-bottom: 2rem;
-}
-
-.footer-info h3, .footer-links h3 , .footer-avaliation h3{
-    color: #ffcc00;
-    margin-bottom: 1rem;
-}
-
-.footer-info p , .footer-avaliation p {
-    margin-bottom: 0.5rem;
-    color: #ccc;
-}
-
-.footer-links ul {
-    list-style: none;
-}
-
-.footer-links li {
-    margin-bottom: 0.5rem;
-}
-
-.footer-links a, .footer-info a, .footer-avaliation a {
-    color: #ccc;
-    text-decoration: none;
-    transition: color 0.3s ease;
-}
-
-.footer-links a:hover, .footer-info a:hover, .footer-avaliation a:hover {
-    color: white;
-    text-decoration: underline;
-}
-
-.footer-bottom {
-    text-align: center;
-    padding-top: 1.5rem;
-    font-size: 0.9rem;
-    color: #777;
-}
-/* =========================================
-   Estilos Premium: Tamanhos e Checkboxes
-   ========================================= */
-
-/* 1. Cartões de Seleção de Tamanho (Escondendo os Radio Buttons) */
+/* Tamanhos e Checkboxes */
 .grid-tamanhos {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -397,9 +572,8 @@ footer {
     cursor: pointer;
 }
 
-/* Esconder o rádio original do navegador */
 .cartao-tamanho input[type="radio"] {
-    display: none; 
+    display: none;
 }
 
 .conteudo-tamanho {
@@ -423,7 +597,6 @@ footer {
     color: #777;
 }
 
-/* O estado "Ativo/Selecionado" do cartão */
 .cartao-tamanho input[type="radio"]:checked + .conteudo-tamanho {
     background: #6a1b9a;
     border-color: #6a1b9a;
@@ -434,7 +607,6 @@ footer {
     color: white;
 }
 
-/* 2. Checkboxes Customizadas (Líquidos) */
 .checkbox-customizada {
     display: flex;
     align-items: center;
@@ -443,12 +615,10 @@ footer {
     margin-bottom: 12px;
     cursor: pointer;
     font-size: 1rem;
-    user-select: none; /* Impede o utilizador de selecionar o texto sem querer */
-    top: 13px;
-    left: 5px;
+    user-select: none;
+    min-height: 24px;
 }
 
-/* Esconder a checkbox original */
 .checkbox-customizada input {
     position: absolute;
     opacity: 0;
@@ -457,10 +627,9 @@ footer {
     width: 0;
 }
 
-/* Desenhar a nossa própria caixa */
 .caixa-selecao {
     position: absolute;
-    top: 0;
+    top: 1px;
     left: 0;
     height: 22px;
     width: 22px;
@@ -477,19 +646,16 @@ footer {
     background-color: #6a1b9a;
 }
 
-/* Desenhar o símbolo de 'certo' (visto) invisível */
 .caixa-selecao:after {
     content: "";
     position: absolute;
     display: none;
 }
 
-/* Mostrar o 'certo' quando está checked */
 .checkbox-customizada input:checked ~ .caixa-selecao:after {
     display: block;
 }
 
-/* Desenhar as linhas do 'certo' com CSS puro */
 .checkbox-customizada .caixa-selecao:after {
     left: 7px;
     top: 3px;
@@ -500,11 +666,72 @@ footer {
     transform: rotate(45deg);
 }
 
-.resumo-carrinho {
-    cursor: pointer;
-    user-select: none;
+/* =========================================
+   Rodapé / Footer
+   ========================================= */
+footer {
+    background-color: #1a1a1a;
+    color: #f4f4f9;
+    padding: 3rem 2rem 1rem 2rem;
+    margin-top: 2rem;
 }
 
+.footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    border-bottom: 1px solid #333;
+    padding-bottom: 2rem;
+}
+
+.footer-info h3,
+.footer-links h3,
+.footer-avaliation h3 {
+    color: #ffcc00;
+    margin-bottom: 1rem;
+}
+
+.footer-info p,
+.footer-avaliation p {
+    margin-bottom: 0.5rem;
+    color: #ccc;
+}
+
+.footer-links ul {
+    list-style: none;
+}
+
+.footer-links li {
+    margin-bottom: 0.5rem;
+}
+
+.footer-links a,
+.footer-info a,
+.footer-avaliation a {
+    color: #ccc;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.footer-links a:hover,
+.footer-info a:hover,
+.footer-avaliation a:hover {
+    color: white;
+    text-decoration: underline;
+}
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 1.5rem;
+    font-size: 0.9rem;
+    color: #777;
+}
+
+/* =========================================
+   Gaveta Lateral (Lista de Compras)
+   ========================================= */
 .overlay-carrinho {
     position: fixed;
     inset: 0;
@@ -545,6 +772,12 @@ footer {
     align-items: center;
     padding: 1.25rem;
     border-bottom: 1px solid #eee;
+}
+
+.gaveta-header h2 {
+    margin: 0;
+    font-size: 1.2rem;
+    color: #1a1a1a;
 }
 
 .btn-fechar-gaveta {
@@ -609,8 +842,8 @@ footer {
     border: 1px solid #ddd;
     background: #f7f7fa;
     border-radius: 6px;
-    width: 28px;
-    height: 28px;
+    width: 32px;
+    height: 32px;
     cursor: pointer;
     font-weight: bold;
 }
@@ -638,13 +871,15 @@ footer {
 }
 
 .btn-primario,
-.btn-secundario {
+.btn-secundario,
+.btn-whatsapp {
     width: 100%;
     padding: 0.85rem;
     border-radius: 8px;
     font-weight: bold;
     cursor: pointer;
     border: none;
+    font-size: 0.95rem;
 }
 
 .btn-primario {
@@ -662,6 +897,97 @@ footer {
     color: #444;
 }
 
+.btn-whatsapp {
+    background: #25d366;
+    color: #ffffff;
+}
+
+/* =========================================
+   Modal de Lista Final (Checklist)
+   ========================================= */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.25s ease;
+    z-index: 1000;
+}
+
+.modal-overlay.aberto {
+    opacity: 1;
+    visibility: visible;
+}
+
+.modal-conteudo {
+    background: #ffffff;
+    width: min(460px, 100%);
+    max-height: 85vh;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+}
+
+.modal-subtitulo {
+    margin: 0.75rem 1.25rem 0.25rem;
+    font-size: 0.88rem;
+    color: #666;
+}
+
+.resumo-lista-final {
+    flex: 1;
+    overflow-y: auto;
+    padding: 0.75rem 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+}
+
+.item-checklist {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.7rem;
+    padding: 0.65rem 0.75rem;
+    border: 1px solid #eee;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.item-checklist input[type="checkbox"] {
+    margin-top: 0.15rem;
+    width: 20px;
+    height: 20px;
+    accent-color: #6a1b9a;
+}
+
+.item-checklist input[type="checkbox"]:checked + .item-checklist-texto {
+    text-decoration: line-through;
+    opacity: 0.5;
+}
+
+.item-checklist-texto {
+    flex: 1;
+    font-size: 0.94rem;
+    color: #222;
+}
+
+.item-checklist-texto small {
+    display: block;
+    color: #666;
+    font-size: 0.8rem;
+    margin-top: 0.2rem;
+}
+
+/* =========================================
+   Toast de Notificação
+   ========================================= */
 .toast-notificacao {
     position: fixed;
     bottom: 1.5rem;
@@ -697,4 +1023,66 @@ footer {
     font-weight: bold;
     text-decoration: underline;
     white-space: nowrap;
+}
+
+/* =========================================
+   Responsividade (Telemóvel)
+   ========================================= */
+@media (max-width: 640px) {
+    .navbar {
+        padding: 0.8rem 1.1rem;
+    }
+
+    .logo {
+        font-size: 1.25rem;
+    }
+
+    .catalogo-topo {
+        padding: 0 1rem;
+    }
+
+    .barra-controlos {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .caixa-pesquisa {
+        flex: 1 1 auto;
+        max-width: none;
+    }
+
+    .menu-filtros,
+    .btn-filtros {
+        width: 100%;
+    }
+
+    .dropdown-filtros {
+        left: 0;
+        right: 0;
+    }
+
+    .cartao-produto {
+        flex: 0 0 205px;
+        padding: 1rem;
+    }
+
+    .carrossel-grupo {
+        gap: 1rem;
+        padding-right: 1rem;
+    }
+
+    .seccao-acai {
+        padding: 2rem 1rem 3rem;
+    }
+
+    .container-acai {
+        padding: 1.25rem;
+    }
+
+    .toast-notificacao {
+        left: 1rem;
+        right: 1rem;
+        bottom: 1rem;
+        justify-content: space-between;
+    }
 }

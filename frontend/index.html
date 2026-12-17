@@ -11,52 +11,65 @@
     <!-- Fundo Animado Pastel -->
     <div class="fundo-animado"></div>
 
-    <!-- Cabeçalho e Navegação -->
-    <header>
+    <!-- Cabeçalho -->
+    <header class="header-fixo">
         <nav class="navbar">
             <h1 class="logo">Loja dos 300</h1>
-            <ul class="nav-links">
-                <li><a href="#mercearia">Mercearia</a></li>
-                <li><a href="#gomas">Gomas & Monsters</a></li>
-                <li><a href="#acai" class="btn-destaque">Monta o teu Açaí</a></li>
-                <!-- Carrinho de Compras -->
-                <div id="btn-abrir-carrinho" class="resumo-carrinho">
-                    🛒 <span id="contador-carrinho">0</span> itens | <span id="total-carrinho">0.00</span>€
-                </div>
-            </ul>
+
+            <!-- Botão 3 barras com bolinha vermelha do contador -->
+            <button type="button" id="btn-abrir-carrinho" class="btn-menu-lista" aria-label="Abrir lista de compras">
+                <span class="barra"></span>
+                <span class="barra"></span>
+                <span class="barra"></span>
+                <span id="contador-carrinho" class="badge-contador">0</span>
+            </button>
         </nav>
     </header>
 
     <!-- Conteúdo Principal da Loja -->
     <main>
-        
-        <!-- Secção 1: Mercearia Geral -->
-        <section id="mercearia" class="seccao-loja">
-            <h2>Mercearia Tradicional</h2>
-            <!-- Demos um id="grelha-mercearia" a esta gaveta -->
-            <div id="grelha-mercearia" class="grid-produtos">
-                <!-- O JavaScript vai injetar os cartões aqui dentro -->
+
+        <!-- Secção Única: Catálogo com Pesquisa, Filtros e Carrossel Infinito -->
+        <section id="catalogo" class="seccao-catalogo">
+            <div class="catalogo-topo">
+                <h2>Os Nossos Produtos</h2>
+
+                <div class="barra-controlos">
+                    <div class="caixa-pesquisa">
+                        <input
+                            type="search"
+                            id="input-pesquisa"
+                            placeholder="Pesquisar produtos (ex: Monster, gomas, mercearia...)"
+                            autocomplete="off"
+                        >
+                    </div>
+
+                    <div class="menu-filtros">
+                        <button type="button" id="btn-filtros" class="btn-filtros" aria-expanded="false">
+                            Filtros: <strong id="filtro-ativo-label">Todos</strong> ▾
+                        </button>
+                        <div id="dropdown-filtros" class="dropdown-filtros" hidden>
+                            <!-- Preenchido automaticamente pelo JS com as categorias da BD -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="carrossel-viewport" id="carrossel-viewport">
+                <div class="carrossel-faixa estatico" id="carrossel-faixa">
+                    <p class="estado-catalogo">A carregar produtos...</p>
+                </div>
             </div>
         </section>
 
-        <!-- Secção 2: Gomas e Monsters -->
-        <section id="gomas" class="seccao-loja">
-            <h2>Gomas & Monsters</h2>
-            <!-- Demos um id="grelha-gomas" a esta gaveta -->
-            <div id="grelha-gomas" class="grid-produtos">
-                <!-- O JavaScript vai injetar os cartões aqui dentro -->
-            </div>
-        </section>
-
-        <!-- Secção 3: Construtor de Açaí -->
+        <!-- Construtor de Açaí -->
         <section id="acai" class="seccao-acai">
             <h2>Monta o teu Açaí</h2>
             <div class="container-acai">
-                
+
                 <!-- Escolhas do Utilizador -->
                 <div class="opcoes-acai">
                     <h3>1. Escolhe o Tamanho</h3>
-                    <!-- Transformámos a dropdown numa grelha de cartões -->
                     <div class="grid-tamanhos">
                         <label class="cartao-tamanho">
                             <input type="radio" name="tamanho" value="tamanho-3" data-limite="2" checked>
@@ -93,7 +106,6 @@
 
                     <h3>2. Toppings Sólidos (<span id="mostrador-restantes">2</span> doses livres)</h3>
                     <div class="lista-toppings-contador">
-                        <!-- Mantém-se igual -->
                         <div class="linha-contador">
                             <span>Morango</span>
                             <div class="controles">
@@ -122,7 +134,6 @@
 
                     <h3>3. Líquidos (Ilimitados)</h3>
                     <div class="lista-toppings">
-                        <!-- Nova estrutura de checkboxes customizadas -->
                         <label class="checkbox-customizada">
                             <input type="checkbox" class="topping-liquido" value="leite-condensado">
                             <span class="caixa-selecao"></span>
@@ -136,11 +147,11 @@
                     </div>
                 </div>
 
-                <!-- Painel de Resumo do Pedido -->
+                <!-- Painel de Resumo do Açaí -->
                 <div class="resumo-pedido">
-                    <h3>Resumo do Pedido</h3>
-                    <p>Total: <span id="preco-total">3.00€</span></p>
-                    <button class="btn-destaque" id="btn-pedir-acai">Adicionar ao Carrinho</button>
+                    <h3>Resumo do Açaí</h3>
+                    <p>Total estimado: <span id="preco-total">3.00€</span></p>
+                    <button type="button" class="btn-destaque" id="btn-pedir-acai">Adicionar à Lista</button>
                 </div>
 
             </div>
@@ -151,19 +162,17 @@
     <!-- Rodapé Completo -->
     <footer id="contactos">
         <div class="footer-container">
-            <!-- Informações da Loja -->
             <div class="footer-info">
                 <h3>Loja dos 300</h3>
                 <p><a href="https://www.google.com/maps/place/Loja+dos+300/@41.0974937,-8.6958156,13z/data=!4m10!1m2!2m1!1sloja+dos+300!3m6!1s0xd247b0044301f21:0x6c26a6862622d97f!8m2!3d41.0974937!4d-8.6195979!15sCgxsb2phIGRvcyAzMDCSAQ1ncm9jZXJ5X3N0b3Jl4AEA!16s%2Fg%2F11p2tzxmrb?entry=ttu&g_ep=EgoyMDI2MTEzMC4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer">R. Boa Nova 9, 4405-535 Valadares</a></p>
                 <p>Aberto segunda a sexta: 09h00 - 19h00</p>
-                <p>Aberto sabado: 09h00 - 12h30 / 14h00 - 19h00</p>
+                <p>Aberto sábado: 09h00 - 12h30 / 14h00 - 19h00</p>
             </div>
             <div class="footer-avaliation">
                 <h3>Avalia-nos</h3>
                 <p><a href="https://www.google.com/maps/place/Loja+dos+300/@41.0974937,-8.6958156,13z/data=!4m10!1m2!2m1!1sloja+dos+300!3m6!1s0xd247b0044301f21:0x6c26a6862622d97f!8m2!3d41.0974937!4d-8.6195979!15sCgxsb2phIGRvcyAzMDCSAQ1ncm9jZXJ5X3N0b3Jl4AEA!16s%2Fg%2F11p2tzxmrb?entry=ttu&g_ep=EgoyMDI2MTEzMC4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer">Se gostaste da experiência, deixa-nos uma avaliação no Google!</a></p>
             </div>
-            
-            <!-- Links Úteis e Suporte -->
+
             <div class="footer-links">
                 <h3>Suporte Técnico</h3>
                 <ul>
@@ -171,16 +180,18 @@
                 </ul>
             </div>
         </div>
-        
+
         <div class="footer-bottom">
             <p>&copy; 2026 Loja dos 300. Desenvolvido por Rodrigo Nunes.</p>
         </div>
     </footer>
+
+    <!-- Gaveta Lateral da Lista de Compras -->
     <div id="overlay-carrinho" class="overlay-carrinho"></div>
 
     <aside id="gaveta-carrinho" class="gaveta-carrinho">
         <div class="gaveta-header">
-            <h2>O Teu Carrinho</h2>
+            <h2>A Tua Lista de Compras</h2>
             <button type="button" id="btn-fechar-carrinho" class="btn-fechar-gaveta">&times;</button>
         </div>
 
@@ -188,16 +199,40 @@
 
         <div class="gaveta-footer">
             <div class="gaveta-total">
-                <span>Total:</span>
-                <strong id="gaveta-valor-total">0.00€</strong>
+                <span>Total estimado:</span>
+                <strong id="gaveta-valor-total">0.00€</strong>ss
             </div>
-            <button type="button" id="btn-limpar-carrinho" class="btn-secundario">Limpar Carrinho</button>
-            <button type="button" id="btn-checkout" class="btn-primario">Finalizar Encomenda</button>
+            <button type="button" id="btn-limpar-carrinho" class="btn-secundario">Limpar Lista</button>
+            <button type="button" id="btn-checkout" class="btn-primario">Finalizar a tua lista de compras</button>
         </div>
     </aside>
+
+    <!-- Notificação Toast -->
     <div id="toast-notificacao" class="toast-notificacao" role="status" aria-live="polite">
-    <span id="toast-mensagem"></span>
-    <span class="toast-acao">Ver carrinho</span>
+        <span id="toast-mensagem"></span>
+        <span class="toast-acao">Ver lista</span>
+    </div>
+
+    <!-- Modal de Lista Final (Checklist para usar na loja) -->
+    <div id="modal-lista-final" class="modal-overlay">
+        <div class="modal-conteudo">
+            <div class="gaveta-header">
+                <h2>A Tua Lista Pronta</h2>
+                <button type="button" id="btn-fechar-modal" class="btn-fechar-gaveta">&times;</button>
+            </div>
+
+            <p class="modal-subtitulo">Usa esta lista na loja e vai marcando os artigos à medida que os pegas.</p>
+            <div id="resumo-lista-final" class="resumo-lista-final"></div>
+
+            <div class="gaveta-footer">
+                <div class="gaveta-total">
+                    <span>Total estimado:</span>
+                    <strong id="modal-valor-total">0.00€</strong>
+                </div>
+                <button type="button" id="btn-copiar-lista" class="btn-primario">Copiar Lista</button>
+                <button type="button" id="btn-whatsapp-lista" class="btn-whatsapp">Partilhar no WhatsApp</button>
+            </div>
+        </div>
     </div>
 
     <!-- Ligação ao JavaScript -->
